@@ -1,0 +1,62 @@
+---
+alwaysApply: true
+---
+# Shadcn UI Usage Guidelines
+
+This project uses **shadcn ui** for all UI elements. Shadcn ui is a collection of reusable components built with Radix UI and Tailwind CSS.
+
+## Project Configuration
+
+The shadcn ui configuration is stored in [components.json](mdc:components.json). Key settings:
+- Style: `new-york`
+- React Server Components: enabled (`rsc: true`)
+- TypeScript: enabled (`tsx: true`)
+- Icon library: `lucide-react`
+- Component aliases:
+  - `@/components` - main components directory
+  - `@/components/ui` - shadcn ui components
+  - `@/lib/utils` - utility functions (includes `cn` helper)
+
+## Utility Functions
+
+The `cn` utility function for merging Tailwind classes is available in [src/lib/utils.ts](mdc:src/lib/utils.ts). Always use this function when combining conditional classes:
+
+```typescript
+import { cn } from "@/lib/utils"
+
+<div className={cn("base-classes", condition && "conditional-classes")} />
+```
+
+## Initialization
+
+If shadcn ui is not initialized in the project (i.e., [components.json](mdc:components.json) doesn't exist), initialize it using:
+
+```bash
+npx shadcn@latest init
+```
+
+## Adding Components
+
+When a shadcn ui component is needed but not yet installed, add it using the shadcn CLI. For example, to install the button component:
+
+```bash
+npx shadcn@latest add button
+```
+
+Replace `button` with the name of any component you need (e.g., `card`, `dialog`, `dropdown-menu`, `input`, etc.).
+
+## Component Usage
+
+- All shadcn ui components are located in `@/components/ui/`
+- Import components directly from their component files
+- Use the `cn` utility from `@/lib/utils` for class merging
+- Components are styled using Tailwind CSS with CSS variables defined in [src/app/globals.css](mdc:src/app/globals.css)
+- Icons are from `lucide-react` - import as needed: `import { IconName } from "lucide-react"`
+
+## Best Practices
+
+1. **Always use shadcn ui components** for UI elements - do not create custom components that duplicate shadcn functionality
+2. **Check if a component exists** before creating a new one - shadcn ui has many components available
+3. **Install missing components** using the CLI rather than manually copying code
+4. **Use the `cn` utility** for all conditional class merging
+5. **Follow shadcn ui patterns** - components are designed to be composable and customizable via props
